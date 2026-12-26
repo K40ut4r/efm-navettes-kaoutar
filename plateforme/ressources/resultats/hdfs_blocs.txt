@@ -1,0 +1,72 @@
++ hdfs dfs -mkdir -p /user/ubuhadoop/efm_navettes/nettoye
++ hdfs dfs -D dfs.blocksize=4194304 -D dfs.replication=2 -put -f /mnt/efm/donnees/nettoye/trajets_clean.csv /user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv
++ hdfs dfs -ls /user/ubuhadoop/efm_navettes/nettoye
+Found 1 items
+-rw-r--r--   2 ubuhadoop supergroup   17993287 2026-12-26 12:27 /user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv
++ hdfs dfs -stat '%n | taille=%b | bloc=%o | replication demandee=%r' /user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv
+trajets_clean.csv | taille=17993287 | bloc=4194304 | replication demandee=2
++ python3 -c 'import math,os; n=os.path.getsize('\''/mnt/efm/donnees/nettoye/trajets_clean.csv'\''); print('\''Blocs attendus :'\'', math.ceil(n/4194304), '\''; dernier bloc :'\'', n % 4194304)'
+Blocs attendus : 5 ; dernier bloc : 1216071
++ hdfs fsck /user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv -files -blocks -locations
+Connecting to namenode via http://localhost:9870/fsck?ugi=ubuhadoop&files=1&blocks=1&locations=1&path=%2Fuser%2Fubuhadoop%2Fefm_navettes%2Fnettoye%2Ftrajets_clean.csv
+FSCK started by ubuhadoop (auth:SIMPLE) from /127.0.0.1 for path /user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv at Sat Dec 26 12:27:57 UTC 2026
+
+/user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv 17993287 bytes, replicated: replication=2, 5 block(s):  Under replicated BP-1179986785-10.0.2.15-1794774222213:blk_1073741979_1155. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1179986785-10.0.2.15-1794774222213:blk_1073741980_1156. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1179986785-10.0.2.15-1794774222213:blk_1073741981_1157. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1179986785-10.0.2.15-1794774222213:blk_1073741982_1158. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+ Under replicated BP-1179986785-10.0.2.15-1794774222213:blk_1073741983_1159. Target Replicas is 2 but found 1 live replica(s), 0 decommissioned replica(s), 0 decommissioning replica(s).
+0. BP-1179986785-10.0.2.15-1794774222213:blk_1073741979_1155 len=4194304 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7e6066ce-a974-4f66-98dd-44f25a433bda,DISK]]
+1. BP-1179986785-10.0.2.15-1794774222213:blk_1073741980_1156 len=4194304 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7e6066ce-a974-4f66-98dd-44f25a433bda,DISK]]
+2. BP-1179986785-10.0.2.15-1794774222213:blk_1073741981_1157 len=4194304 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7e6066ce-a974-4f66-98dd-44f25a433bda,DISK]]
+3. BP-1179986785-10.0.2.15-1794774222213:blk_1073741982_1158 len=4194304 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7e6066ce-a974-4f66-98dd-44f25a433bda,DISK]]
+4. BP-1179986785-10.0.2.15-1794774222213:blk_1073741983_1159 len=1216071 Live_repl=1  [DatanodeInfoWithStorage[127.0.0.1:9866,DS-7e6066ce-a974-4f66-98dd-44f25a433bda,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	1
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	17993287 B
+ Total files:	1
+ Total blocks (validated):	5 (avg. block size 3598657 B)
+ Minimally replicated blocks:	5 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	5 (100.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		5 (50.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sat Dec 26 12:27:57 UTC 2026 in 26 milliseconds
+
+
+The filesystem under path '/user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv' is HEALTHY
++ hdfs dfsadmin -report
++ grep -E 'Live datanodes|^Name'
+Live datanodes (1):
+Name: 127.0.0.1:9866 (localhost.localdomain)
++ rm -f /tmp/efm_copie.csv
++ hdfs dfs -get /user/ubuhadoop/efm_navettes/nettoye/trajets_clean.csv /tmp/efm_copie.csv
++ cmp /mnt/efm/donnees/nettoye/trajets_clean.csv /tmp/efm_copie.csv
++ echo 'Copie identique octet par octet'
+Copie identique octet par octet

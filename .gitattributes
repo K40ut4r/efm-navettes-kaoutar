@@ -1,0 +1,5 @@
+*.parquet binary
+*.joblib binary
+*.woff2 binary
+# Copie exacte du travail d'Aya
+plateforme/aya/**/*.py -text

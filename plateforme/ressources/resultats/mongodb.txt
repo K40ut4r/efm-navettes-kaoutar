@@ -1,0 +1,133 @@
+2601 documents ; 282301 trajets ; 40589 retards
+3 modeles
+2026-12-26T12:30:18.491+0000	connected to: mongodb://127.0.0.1:27017/efm_navettes
+2026-12-26T12:30:19.136+0000	2601 document(s) imported successfully. 0 document(s) failed to import.
+2026-12-26T12:30:19.151+0000	connected to: mongodb://127.0.0.1:27017/efm_navettes
+2026-12-26T12:30:19.185+0000	3 document(s) imported successfully. 0 document(s) failed to import.
+
+=== Un document : un creneau, c'est-a-dire une ligne et une heure de depart
+{
+  _id: '28_17',
+  ligne_id: '28',
+  heure: 17,
+  periode: 'avril 2024',
+  nb_trajets: 293,
+  nb_retards: 175,
+  taux_retard: 0.5973,
+  fiable: true,
+  somme_retard_s: 249085,
+  nb_departs_tardifs: 121,
+  par_jour: [
+    {
+      jour: 1,
+      nom: 'lundi',
+      nb_trajets: 55,
+      nb_retards: 39
+    },
+    {
+      jour: 2,
+      nom: 'mardi',
+      nb_trajets: 42,
+      nb_retards: 30
+    },
+    {
+      jour: 3,
+      nom: 'mercredi',
+      nb_trajets: 42,
+      nb_retards: 27
+    },
+    {
+      jour: 4,
+      nom: 'jeudi',
+      nb_trajets: 44,
+      nb_retards: 22
+    },
+    {
+      jour: 5,
+      nom: 'vendredi',
+      nb_trajets: 43,
+      nb_retards: 26
+    },
+    {
+      jour: 6,
+      nom: 'samedi',
+      nb_trajets: 38,
+      nb_retards: 19
+    },
+    {
+      jour: 7,
+      nom: 'dimanche',
+      nb_trajets: 29,
+      nb_retards: 12
+    }
+  ],
+  retard_moyen_min: 14.17
+}
+Types : _id string, heure int
+
+=== F4 : autant de documents que de lignes dans la sortie Hadoop
+documents = 2601 ; lignes Hadoop = 2601
+
+=== Valeur importee comparee a la sortie Hadoop (28|17)
+Hadoop 293 trajets, 175 retards ; MongoDB 293 trajets, 175 retards : IDENTIQUE
+
+=== F5 : creneaux de la ligne 28 tries par heure, avant et apres l'index
+avant : SORT <- COLLSCAN ; documents examines = 2601 ; renvoyes = 23
+index : ligne_id_1_heure_1
+apres : FETCH <- IXSCAN ; documents examines = 23 ; renvoyes = 23
+
+=== Requete principale : les creneaux de la ligne 28
+{"heure":0,"nb_trajets":145,"nb_retards":29,"taux_retard":0.2}
+{"heure":1,"nb_trajets":18,"nb_retards":15,"taux_retard":0.8333}
+{"heure":3,"nb_trajets":60,"nb_retards":4,"taux_retard":0.0667}
+{"heure":4,"nb_trajets":38,"nb_retards":3,"taux_retard":0.0789}
+{"heure":5,"nb_trajets":251,"nb_retards":17,"taux_retard":0.0677}
+{"heure":6,"nb_trajets":302,"nb_retards":68,"taux_retard":0.2252}
+{"heure":7,"nb_trajets":269,"nb_retards":84,"taux_retard":0.3123}
+{"heure":8,"nb_trajets":289,"nb_retards":73,"taux_retard":0.2526}
+{"heure":9,"nb_trajets":276,"nb_retards":89,"taux_retard":0.3225}
+{"heure":10,"nb_trajets":280,"nb_retards":83,"taux_retard":0.2964}
+{"heure":11,"nb_trajets":298,"nb_retards":84,"taux_retard":0.2819}
+{"heure":12,"nb_trajets":305,"nb_retards":92,"taux_retard":0.3016}
+{"heure":13,"nb_trajets":308,"nb_retards":138,"taux_retard":0.4481}
+{"heure":14,"nb_trajets":270,"nb_retards":95,"taux_retard":0.3519}
+{"heure":15,"nb_trajets":242,"nb_retards":107,"taux_retard":0.4421}
+{"heure":16,"nb_trajets":258,"nb_retards":145,"taux_retard":0.562}
+{"heure":17,"nb_trajets":293,"nb_retards":175,"taux_retard":0.5973}
+{"heure":18,"nb_trajets":287,"nb_retards":148,"taux_retard":0.5157}
+{"heure":19,"nb_trajets":225,"nb_retards":95,"taux_retard":0.4222}
+{"heure":20,"nb_trajets":209,"nb_retards":74,"taux_retard":0.3541}
+{"heure":21,"nb_trajets":200,"nb_retards":61,"taux_retard":0.305}
+{"heure":22,"nb_trajets":158,"nb_retards":32,"taux_retard":0.2025}
+{"heure":23,"nb_trajets":163,"nb_retards":38,"taux_retard":0.2331}
+
+=== Dix taux de retard les plus eleves (30 trajets au moins, toutes les heures)
+{"_id":"36_01","nb_trajets":32,"nb_retards":31,"taux_retard":0.9688}
+{"_id":"216_01","nb_trajets":30,"nb_retards":27,"taux_retard":0.9}
+{"_id":"29_16","nb_trajets":57,"nb_retards":38,"taux_retard":0.6667}
+{"_id":"29_12","nb_trajets":42,"nb_retards":26,"taux_retard":0.619}
+{"_id":"47_16","nb_trajets":202,"nb_retards":125,"taux_retard":0.6188}
+{"_id":"29_14","nb_trajets":60,"nb_retards":36,"taux_retard":0.6}
+{"_id":"106_01","nb_trajets":30,"nb_retards":18,"taux_retard":0.6}
+{"_id":"16_01","nb_trajets":82,"nb_retards":49,"taux_retard":0.5976}
+{"_id":"28_17","nb_trajets":293,"nb_retards":175,"taux_retard":0.5973}
+{"_id":"29_17","nb_trajets":57,"nb_retards":34,"taux_retard":0.5965}
+
+=== Dix creneaux avec le plus de retards (5 h a 23 h, 30 trajets au moins)
+{"_id":"28_17","nb_trajets":293,"nb_retards":175,"taux_retard":0.5973}
+{"_id":"01_17","nb_trajets":302,"nb_retards":166,"taux_retard":0.5497}
+{"_id":"09_18","nb_trajets":276,"nb_retards":159,"taux_retard":0.5761}
+{"_id":"SL5_17","nb_trajets":426,"nb_retards":159,"taux_retard":0.3732}
+{"_id":"28_18","nb_trajets":287,"nb_retards":148,"taux_retard":0.5157}
+{"_id":"09_17","nb_trajets":263,"nb_retards":145,"taux_retard":0.5513}
+{"_id":"28_16","nb_trajets":258,"nb_retards":145,"taux_retard":0.562}
+{"_id":"SL4_17","nb_trajets":280,"nb_retards":140,"taux_retard":0.5}
+{"_id":"01_16","nb_trajets":316,"nb_retards":140,"taux_retard":0.443}
+{"_id":"22_16","nb_trajets":293,"nb_retards":139,"taux_retard":0.4744}
+
+=== Agregation : heures de pointe du soir (16 h a 18 h), cinq lignes les plus touchees
+{"_id":"28","trajets":838,"retards":468,"taux":0.5585}
+{"_id":"01","trajets":864,"retards":414,"taux":0.4792}
+{"_id":"SL5","trajets":1243,"retards":408,"taux":0.3282}
+{"_id":"09","trajets":784,"retards":399,"taux":0.5089}
+{"_id":"23","trajets":832,"retards":363,"taux":0.4363}
