@@ -1,0 +1,72 @@
+{
+  "fichier_brut": "MBTA-Bus-Arrival-Departure-Times_2024-04.csv",
+  "periode": [
+    "2024-04-01",
+    "2024-04-30"
+  ],
+  "lignes_avant": 2229612,
+  "lignes_apres": 1942637,
+  "trajets_avant": 316715,
+  "trajets_apres": 282301,
+  "etiquettes_corrigees": 94,
+  "supprimees_par_motif": {
+    "Doublon exact": 0,
+    "Identifiant de trajet manquant": 47,
+    "Même trajet et même point répétés": 0,
+    "Heure prévue absente ou illisible": 0,
+    "Trajet sans heure réelle d'arrivée": 251988,
+    "Trajet au retard aberrant (< -30 ou > 120 min)": 539,
+    "Trajet arrivé avant d'être parti": 215,
+    "Point intermédiaire sans heure réelle": 34175,
+    "Point intermédiaire au retard aberrant": 11
+  },
+  "manquants_avant": {
+    "service_date": 0,
+    "route_id": 0,
+    "direction_id": 0,
+    "half_trip_id": 47,
+    "stop_id": 0,
+    "time_point_order": 0,
+    "point_type": 0,
+    "standard_type": 0,
+    "scheduled": 0,
+    "actual": 170300
+  },
+  "manquants_apres": {
+    "service_date": 0,
+    "route_id": 0,
+    "direction_id": 0,
+    "half_trip_id": 0,
+    "stop_id": 0,
+    "time_point_order": 0,
+    "point_type": 0,
+    "standard_type": 0,
+    "scheduled": 0,
+    "actual": 16640
+  },
+  "part_arrivees_manquantes_par_heure": {
+    "0": 0.1568,
+    "1": 0.4268,
+    "3": 0.1267,
+    "4": 0.0693,
+    "5": 0.0669,
+    "6": 0.081,
+    "7": 0.0881,
+    "8": 0.1068,
+    "9": 0.1149,
+    "10": 0.1007,
+    "11": 0.0885,
+    "12": 0.104,
+    "13": 0.1061,
+    "14": 0.0964,
+    "15": 0.0977,
+    "16": 0.1088,
+    "17": 0.1047,
+    "18": 0.1224,
+    "19": 0.1239,
+    "20": 0.124,
+    "21": 0.1286,
+    "22": 0.146,
+    "23": 0.1176
+  }
+}

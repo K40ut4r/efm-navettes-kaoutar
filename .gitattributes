@@ -3,3 +3,5 @@
 *.woff2 binary
 # Copie exacte du travail d'Aya
 plateforme/aya/**/*.py -text
+# Les carnets ne comptent pas dans les langages affiches par GitHub
+*.ipynb linguist-documentation

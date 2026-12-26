@@ -38,7 +38,7 @@ jobs:
       matrix:
         include:
           - nom: traitement et décision
-            fichiers: tests/test_traitement.py tests/test_decision.py tests/test_donnees.py
+            fichiers: tests/test_carnet.py tests/test_traitement.py tests/test_decision.py tests/test_donnees.py
           - nom: modèles
             fichiers: tests/test_modeles.py
           - nom: imports, démarrage et pages
