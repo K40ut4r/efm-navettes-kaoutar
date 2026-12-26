@@ -1,0 +1,19 @@
+[server]
+enableStaticServing = true
+[browser]
+gatherUsageStats = false
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+[theme]
+base = "dark"
+primaryColor = "#6d5efc"
+backgroundColor = "#080c1a"
+secondaryBackgroundColor = "#10172e"
+textColor = "#e8ecfb"
+font = "Manrope, sans-serif"
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/manrope.woff2"
+weight = "400 800"
+style = "normal"

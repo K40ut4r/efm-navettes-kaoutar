@@ -1,0 +1,6 @@
+Cle : navettes:cache:creneaux:28
+Lecture 1 : 23 creneaux depuis MongoDB en 19.38 ms ; TTL = 5 s
+Lecture 2 : 23 creneaux depuis Redis en 2.08 ms ; TTL = 5 s
+Apres 6 s : EXISTS = 0, TTL = -2
+Lecture 3 : 23 creneaux depuis MongoDB en 6.80 ms ; TTL = 5 s
+Controle F6 : OK, la copie Redis est identique aux documents MongoDB
