@@ -56,3 +56,19 @@ with ui.carte("chaine", "D'où viennent les chiffres ?"):
         ("database", "MongoDB et Redis", "MongoDB garde 2 601 créneaux et les mesures des modèles. Redis accélère la lecture d'une ligne."),
         ("neurology", "Modèles", "Les deux modèles du projet, reconstruits avec les mêmes réglages. La préparation s'arrête si une mesure diffère de celle du projet."),
         ("map", "Positions", f"{R['version']} : {len(R['arrets'])} arrêts placés, {len(R['arrets_sans_position'])} sans position officielle."))) + "</div>")
+
+ETAPES = (("1", "Télécharger et nettoyer les données", "Kaoutar", "Vue d'ensemble"),
+          ("2", "Une ligne par trajet, avec son retard", "Kaoutar", "Vue d'ensemble"),
+          ("3", "Variables connues avant le départ", "Aya", "Centre de prédiction"),
+          ("4", "Retards par heure, par jour et par ligne", "Aya", "Créneaux horaires"),
+          ("5", "WordCount avec MapReduce", "Kaoutar", "Dépôt GitHub"),
+          ("6", "Hadoop Streaming : deux mappers, un reducer", "Aya", "Créneaux horaires"),
+          ("7", "Blocs et réplication dans HDFS", "Kaoutar", "Données et services"),
+          ("8", "Import, index et requêtes MongoDB", "Kaoutar", "Données et services"),
+          ("9", "Cache Redis devant MongoDB", "Aya", "Données et services"),
+          ("10", "Page Créneaux et cinq KPI", "Kaoutar", "Créneaux horaires"),
+          ("10", "Page Décision et règle de recommandation", "Aya", "Aide à la décision"),
+          ("11", "Forêt aléatoire et référence", "Kaoutar", "Centre de prédiction"),
+          ("11", "Gradient boosting", "Aya", "Centre de prédiction"))
+with ui.carte("equipe", "Qui a fait quoi ?", "Chaque étape du projet, qui l'a réalisée et la page où la montrer."):
+    ui.tableau([dict(zip(("n", "t", "q", "p"), e)) for e in ETAPES], {"n": ("Étape", None, False), "t": ("Travail", None, False), "q": ("Réalisé par", None, False), "p": ("À montrer dans", None, False)})

@@ -86,7 +86,7 @@ Pour voir les deux pages ensemble, lancer la commande depuis le dossier `code` d
 
 ## Application en ligne
 
-L'application publique tourne sur Streamlit Community Cloud. Elle ne dépend ni du PC ni de la machine virtuelle : elle lit les fichiers de `plateforme/ressources` (45 Mo), produits par les étapes du projet.
+La même application est publiée deux fois sur Streamlit Community Cloud, une fois par compte : [celle de Kaoutar](https://navettes-du-campus.streamlit.app) et [celle d'Aya](https://navettes-du-campus-aya.streamlit.app), depuis [efm-navettes-aya](https://github.com/Aya04LA/efm-navettes-aya). Elle ne dépend ni du PC ni de la machine virtuelle : elle lit les fichiers de `plateforme/ressources` (45 Mo), produits par les étapes du projet.
 
 ```
 pip install -r plateforme/requirements.txt

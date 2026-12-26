@@ -63,6 +63,11 @@ def test_recommandation_affichee(ouvrir):
     assert "ligne 28, entre 17 h et 18 h" in h and "175 trajets sur 293" in h
 
 
+def test_repartition_du_travail(ouvrir):
+    h = html(ouvrir("systeme"))
+    assert "Qui a fait quoi ?" in h and "Gradient boosting</td><td class=\"\">Aya" in h and "Forêt aléatoire et référence</td><td class=\"\">Kaoutar" in h
+
+
 def test_filtres_de_la_carte(ouvrir):
     a = ouvrir("reseau")
     sans_erreur(a.multiselect(key="f_ca_lignes").set_value(["191"]).run())  # ligne sans trace officiel

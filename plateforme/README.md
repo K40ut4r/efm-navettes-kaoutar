@@ -1,7 +1,9 @@
 # Plateforme de pilotage des navettes
 
 Application Streamlit qui réunit les résultats du projet : retards, carte du réseau, deux modèles et créneau à renforcer.
-Elle **utilise** le code des étapes (accès MongoDB, cache Redis, règle de décision) sans le modifier. Les deux fichiers d'Aya sont dans `aya/`.
+Elle **utilise** le code des étapes (accès MongoDB, cache Redis, règle de décision) sans le modifier. Les fichiers d'Aya viennent de son dépôt ; dans celui de Kaoutar, `aya/` en contient une copie.
+
+Ce dossier est identique dans les deux dépôts, sauf `aya/`. Une correction se fait dans les deux.
 
 ## Lancer
 
@@ -34,7 +36,7 @@ python plateforme/preparation/4_publier.py
 | Créneaux horaires | Cartes de chaleur, profils horaires, créneaux les plus touchés, fiche lue par Redis |
 | Centre de prédiction | Comparaison des modèles, simulateur, importance des variables, seuil d'alerte |
 | Aide à la décision | Recommandation, preuves, classement |
-| Données et services | État réel de HDFS, YARN, MongoDB et Redis ; en ligne, leurs sorties enregistrées |
+| Données et services | État réel de HDFS, YARN, MongoDB et Redis ; en ligne, leurs sorties enregistrées. Répartition du travail |
 
 ## Organisation
 
@@ -43,7 +45,7 @@ python plateforme/preparation/4_publier.py
 - `vues/` : une page par fichier
 - `preparation/` : fichiers rapides à lire, positions officielles, modèles, publication
 - `ressources/` : fichiers lus par l'application
-- `aya/` : fichiers d'Aya, copiés sans modification
+- `aya/` (dépôt de Kaoutar seulement) : fichiers d'Aya, copiés sans modification
 
 ## Règles suivies
 
