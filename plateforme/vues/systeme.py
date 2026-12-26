@@ -46,7 +46,8 @@ def enregistres():
             with onglet: st.html(f'<pre class="trace" tabindex="0">{escape(f.read_text(encoding="utf-8"))}</pre>' if f.exists() else "<p>Fichier absent.</p>")
 
 
-enregistres() if hors_ligne else en_direct()
+if hors_ligne: enregistres()
+else: en_direct()
 R = d.reseau(); n = len(d.trajets())
 with ui.carte("chaine", "D'où viennent les chiffres ?"):
     st.html('<div class="preuves">' + "".join(f"<div>{ui.ico(i)}<p><b>{t}</b><br>{x}</p></div>" for i, t, x in (

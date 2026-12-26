@@ -57,5 +57,5 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: pip install playwright==1.* && playwright install --with-deps --only-shell chromium
+      - run: pip install playwright==1.66.1 && playwright install --with-deps --only-shell chromium
       - run: python .github/scripts/verifier_en_ligne.py "$APP_URL" "$(git rev-parse --short=7 HEAD)"

@@ -52,8 +52,9 @@ def test_imports(module):
 @pytest.mark.parametrize("theme", ["sombre", "clair"])
 @pytest.mark.parametrize("page", PAGES)
 def test_pages(ouvrir, page, theme):
-    h = html(ouvrir(page, theme))
+    a = ouvrir(page, theme); h = html(a)
     assert "<h1>" in h and "Données non préparées" not in h and "MongoDB ne répond pas" not in h
+    assert not [m.value for m in a.markdown if m.value.strip("`* ") == "None"]  # valeur affichee par erreur
     assert "Résultats enregistrés" in h  # aucun service : l'application le dit
 
 
