@@ -1,0 +1,61 @@
+name: CD
+
+# Demarre quand la CI de main se termine. Streamlit Community Cloud suit la branche production :
+# avancer cette branche est le seul mecanisme de deploiement.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  APP_URL: https://navettes-du-campus.streamlit.app
+
+jobs:
+  publier:
+    name: Avancer la branche production
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      COMMIT: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Publier le commit teste
+        run: |
+          git merge-base --is-ancestor "$COMMIT" origin/main || { echo "::error::Ce commit n'est plus dans main"; exit 1; }
+          if git show-ref --verify --quiet refs/remotes/origin/production && git merge-base --is-ancestor "$COMMIT" origin/production; then
+            echo "production contient deja ce commit"
+          else
+            git push origin "$COMMIT:refs/heads/production"  # sans --force : jamais de retour en arriere
+          fi
+
+  verifier:
+    name: Vérifier l'application en ligne
+    needs: publier
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: production
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install playwright==1.* && playwright install --with-deps --only-shell chromium
+      - run: python .github/scripts/verifier_en_ligne.py "$APP_URL" "$(git rev-parse --short=7 HEAD)"

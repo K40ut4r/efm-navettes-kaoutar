@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [production]  # cette branche ne recoit que des commits de main deja testes
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  PYTHON_VERSION: "3.14"  # meme version que sur Streamlit Community Cloud
+
+jobs:
+  qualite:
+    name: Ruff
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install "$(grep '^ruff==' tests/requirements.txt)"
+      - run: ruff check --output-format=github .
+
+  tests:
+    name: Tests (${{ matrix.nom }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nom: traitement et décision
+            fichiers: tests/test_traitement.py tests/test_decision.py tests/test_donnees.py
+          - nom: modèles
+            fichiers: tests/test_modeles.py
+          - nom: imports, démarrage et pages
+            fichiers: tests/test_application.py
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            plateforme/requirements.txt
+            tests/requirements.txt
+      - run: pip install -r tests/requirements.txt
+      - run: pip check
+      - run: python -m pytest ${{ matrix.fichiers }} --durations=5
