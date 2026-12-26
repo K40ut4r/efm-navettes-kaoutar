@@ -1,0 +1,14 @@
+# E9 et F : erreurs reelles (syntaxe, noms inconnus, imports inutiles). B : pieges frequents. I : ordre des imports.
+target-version = "py310"
+line-length = 320
+extend-exclude = ["plateforme/aya"]  # copie exacte du travail d'Aya
+
+[lint]
+select = ["E9", "F", "B", "I"]
+ignore = ["B905", "B023"]
+
+[lint.per-file-ignores]
+# Scripts des etapes deja rendus : ils ne sont pas reformates.
+"0*/**" = ["I001"]
+"1*/**" = ["I001"]
+"commun/**" = ["I001", "F401"]
