@@ -1,0 +1,79 @@
+# Navettes du campus : où ajouter un départ ? (partie de Kaoutar)
+
+Projet de fin de module, Big Data et bases de données NoSQL, ISMAGI 2026-2027.
+Binôme : Kaoutar Mezouahi et Aya Laajoul. Encadrant : Pr AISSA Mohamed Khalil.
+
+**Question.** Sur quelle ligne et à quelle heure ajouter un départ, là où les retards d'au moins 10 minutes sont les plus nombreux ?
+
+**Données.** [MBTA Bus Arrival Departure Times 2024](https://gis.data.mass.gov/datasets/96c77138c3144906bce93d0257531b6a/about), licence CC0, mois d'avril 2024. Une ligne brute est le passage d'un bus à un point d'arrêt.
+
+## Ce que contient ce dépôt
+
+| Dossier | Étape | Résultat |
+|---|---|---|
+| `01_nettoyage` | Télécharger, nettoyer, comparer avant et après | `passages_clean.csv`, 3 figures |
+| `02_transformation` | Une ligne par trajet, avec son retard | `trajets_clean.csv` |
+| `05_wordcount` | WordCount sur les lignes et les heures (TP01) | sorties triée et non triée, graphique |
+| `07_hdfs` | Blocs de 4 Mio, réplication, `fsck` (TP03) | `hdfs_blocs.txt` |
+| `08_mongodb` | Import, index, requêtes, contrôles (TP04) | collection `creneaux` |
+| `10_dashboard` | Page Créneaux, avec les 5 KPI | tableau de bord Streamlit |
+| `11_modeles` | Forêt aléatoire et référence | mesures et importance des variables |
+| `commun` | Fichiers identiques dans les deux dépôts | chemins, protocole des modèles |
+
+Aya réalise les étapes 3, 4, 6, 9, la page Décision et le gradient boosting dans son propre dépôt.
+
+## Organisation des dossiers
+
+Les deux dépôts se placent côte à côte. Le dossier `donnees` se crée tout seul et n'est pas publié, car il est trop volumineux.
+
+```
+projet/
+  efm-kaoutar/
+  efm-aya/
+  donnees/   brut/  nettoye/  resultats/  figures/
+```
+
+La variable `EFM_DONNEES` permet de placer `donnees` ailleurs.
+
+## Lancer les étapes
+
+Python 3.10 ou plus récent : `pip install -r requirements.txt`. Les étapes « VM » demandent Hadoop, MongoDB et Redis, installés pendant les TP.
+
+| Ordre | Commande | Où | Dépôt |
+|---|---|---|---|
+| 1 | `python 01_nettoyage/telecharger.py` (315 Mo) | PC | Kaoutar |
+| 2 | `python 01_nettoyage/nettoyer.py` puis `comparer.py` | PC | Kaoutar |
+| 3 | `python 02_transformation/transformer.py` | PC | Kaoutar |
+| 4 | `python 03_features/features.py` | PC | Aya |
+| 5 | `python 11_modeles/foret.py` | PC | Kaoutar |
+| 6 | `python 11_modeles/boosting.py` | PC | Aya |
+| 7 | `bash 07_hdfs/blocs.sh` | VM | Kaoutar |
+| 8 | `bash 05_wordcount/lancer.sh`, puis `python 05_wordcount/graphique.py` | VM, puis PC | Kaoutar |
+| 9 | `bash 06_streaming/lancer.sh` | VM | Aya |
+| 10 | `bash 08_mongodb/importer.sh` | VM | Kaoutar |
+| 11 | `streamlit run 10_dashboard/app.py` | PC ou VM | Kaoutar |
+
+Si le tableau de bord tourne sur le PC et MongoDB dans la VM, indiquez l'adresse avec `EFM_MONGO`, par exemple `mongodb://127.0.0.1:27017`.
+
+## Règles de nettoyage
+
+Chaque ligne supprimée est comptée sous un seul motif ; les nombres sont dans `resultats/rapport_nettoyage.json`.
+
+- Un trajet sans heure réelle d'arrivée est écarté : son retard est inconnu.
+- Un départ sans heure réelle est conservé : son heure prévue suffit pour connaître le créneau.
+- Un retard inférieur à -30 min ou supérieur à 120 min est jugé aberrant : le plus long trajet prévu dure 98 min.
+- 94 étiquettes de type de point sont corrigées : l'arrivée est toujours le dernier point du trajet.
+
+**Attention au mois choisi.** De juin à décembre 2024, les heures du fichier sont décalées de 5 heures (UTC). Le mois d'avril est en heure locale. Pour un autre mois, il faut d'abord corriger ce décalage.
+
+## Refaire la démonstration
+
+Les résultats sont déjà enregistrés dans la VM : il n'est pas nécessaire de relancer les jobs.
+
+1. Dans la VM, démarrer MongoDB sur la base du projet (Redis démarre tout seul) :
+   `mongod --dbpath ~/efm_mongo --bind_ip 127.0.0.1 --fork --logpath ~/efm_mongo/mongod.log`
+2. Sur le PC, ouvrir le passage vers la VM et laisser cette fenêtre ouverte :
+   `ssh -p 2222 -L 27017:127.0.0.1:27017 -L 6379:127.0.0.1:6379 ubuhadoop@127.0.0.1`
+3. Sur le PC, dans une autre fenêtre : `streamlit run 10_dashboard/app.py`
+
+Pour voir les deux pages ensemble, lancer la commande depuis le dossier `code` de l'archive finale. Pour montrer HDFS et YARN, lancer `start-dfs.sh` et `start-yarn.sh` dans la VM, puis ouvrir `http://localhost:9870` et `http://localhost:8088` dans son navigateur.
