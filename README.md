@@ -1,5 +1,9 @@
 # Navettes du campus : où ajouter un départ ? (partie de Kaoutar)
 
+[![CI](https://github.com/K40ut4r/efm-navettes-kaoutar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/K40ut4r/efm-navettes-kaoutar/actions/workflows/ci.yml)
+[![CD](https://github.com/K40ut4r/efm-navettes-kaoutar/actions/workflows/cd.yml/badge.svg)](https://github.com/K40ut4r/efm-navettes-kaoutar/actions/workflows/cd.yml)
+[![Application Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://navettes-du-campus.streamlit.app)
+
 Projet de fin de module, Big Data et bases de données NoSQL, ISMAGI 2026-2027.
 Binôme : Kaoutar Mezouahi et Aya Laajoul. Encadrant : Pr AISSA Mohamed Khalil.
 
@@ -19,8 +23,10 @@ Binôme : Kaoutar Mezouahi et Aya Laajoul. Encadrant : Pr AISSA Mohamed Khalil.
 | `10_dashboard` | Page Créneaux, avec les 5 KPI | tableau de bord Streamlit |
 | `11_modeles` | Forêt aléatoire et référence | mesures et importance des variables |
 | `commun` | Fichiers identiques dans les deux dépôts | chemins, protocole des modèles |
+| `plateforme` | Application en ligne : les résultats du binôme, sur six pages | [navettes-du-campus.streamlit.app](https://navettes-du-campus.streamlit.app) |
+| `tests` | Tests automatiques, sans Hadoop, MongoDB ni Redis | lancés par la CI |
 
-Aya réalise les étapes 3, 4, 6, 9, la page Décision et le gradient boosting dans son propre dépôt.
+Aya réalise les étapes 3, 4, 6, 9, la page Décision et le gradient boosting dans son propre dépôt. Deux de ses fichiers, dont l'application en ligne a besoin, sont copiés sans modification dans [`plateforme/aya`](plateforme/aya).
 
 ## Organisation des dossiers
 
@@ -77,3 +83,50 @@ Les résultats sont déjà enregistrés dans la VM : il n'est pas nécessaire de
 3. Sur le PC, dans une autre fenêtre : `streamlit run 10_dashboard/app.py`
 
 Pour voir les deux pages ensemble, lancer la commande depuis le dossier `code` de l'archive finale. Pour montrer HDFS et YARN, lancer `start-dfs.sh` et `start-yarn.sh` dans la VM, puis ouvrir `http://localhost:9870` et `http://localhost:8088` dans son navigateur.
+
+## Application en ligne
+
+L'application publique tourne sur Streamlit Community Cloud. Elle ne dépend ni du PC ni de la machine virtuelle : elle lit les fichiers de `plateforme/ressources` (45 Mo), produits par les étapes du projet.
+
+```
+pip install -r plateforme/requirements.txt
+streamlit run plateforme/app.py
+```
+
+Lancez la commande depuis la racine du dépôt, comme sur Community Cloud. Utilisez Python 3.14.
+
+| Réglage sur Community Cloud | Valeur |
+|---|---|
+| Dépôt | `K40ut4r/efm-navettes-kaoutar` |
+| Branche | `production` |
+| Fichier principal | `plateforme/app.py` |
+| Version de Python | 3.14 |
+| Secrets | aucun |
+
+Une application sans visite pendant 12 heures se met en veille. Le bouton « Yes, get this app back up! » la relance en une minute environ.
+
+**Secrets.** Aucun n'est nécessaire. Pour brancher une base accessible depuis Internet, suivez `.streamlit/secrets.toml.example`. Le vrai fichier `secrets.toml` est ignoré par Git.
+
+**Mettre à jour les données.** Relancez les scripts de `plateforme/preparation`, dans l'ordre, puis publiez les fichiers modifiés. Si la version de scikit-learn change, relancez aussi `3_modeles.py` : le modèle enregistré exige la même version.
+
+## CI/CD
+
+```
+push ou pull request  ->  CI : Ruff et tests
+push sur main         ->  CI réussie  ->  CD : la branche production avance  ->  Community Cloud se met à jour  ->  vérification en ligne
+```
+
+| Workflow | Déclenchement | Travail |
+|---|---|---|
+| [`ci.yml`](.github/workflows/ci.yml) | chaque push et pull request | Ruff, puis tests du nettoyage, des modèles, de la règle de décision, des imports, du démarrage de Streamlit et des six pages |
+| [`cd.yml`](.github/workflows/cd.yml) | CI réussie après un push sur `main` | avance `production` jusqu'au commit testé, puis ouvre le site public et vérifie sa version et ses six pages |
+
+La branche `production` est le seul mécanisme de déploiement. Ne la modifiez pas à la main : travaillez sur une branche, puis fusionnez dans `main`. Pour annuler une version, faites un `git revert` sur `main`.
+
+Lancer les mêmes contrôles sur son PC :
+
+```
+pip install -r tests/requirements.txt
+ruff check .
+python -m pytest
+```
